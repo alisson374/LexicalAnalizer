@@ -1,1 +1,48 @@
-/* You can add global styles to this file, and also import other style files */
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+body {
+  background-color: $indigo-100 !important;
+}
+nav {
+  background-color: $indigo-700;
+
+  span {
+    color: $indigo-100 !important;
+  }
+}
+
+.card {
+  border: 2px solid $indigo-700 !important;
+  border-radius: 16px !important;
+}
+
+
+.focus-control {
+  border: 1px solid $indigo-100 !important;
+  border-radius: 5px !important;
+}
+
+
+label {
+  color: $indigo-800 !important;
+  font-size: 20px;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: $indigo-700 !important;
+  border: none !important;
+  width: 100px;
+  height: 50px;
+  span {
+    color: $indigo-100 !important;
+  }
+}
+.btn-primary:hover {
+  background-color: $indigo-800 !important;
+}
+
+.focus-control:focus-visible {
+  border: 1px solid $indigo-700 !important;
+  outline: none;
+}
