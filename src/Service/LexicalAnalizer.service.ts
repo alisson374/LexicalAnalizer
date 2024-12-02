@@ -221,10 +221,7 @@ export class LexicalAnalizerService {
 
   fixBinaryOp(separatedTerm: string []): string[] {
     const termsWithFixedOp: string[] = []
-    let pushTerm = ''
-    let nextChar = ''
     for (let index = 0; index < separatedTerm.length; index++) {
-      nextChar = separatedTerm[index + 1]
       if((separatedTerm[index] == '>' || separatedTerm[index] == '<' || separatedTerm[index] == '!') &&
         (index != (separatedTerm.length - 1)) && separatedTerm[index + 1] == '=') {
           termsWithFixedOp.push(separatedTerm[index] + separatedTerm[index + 1])
@@ -299,29 +296,4 @@ export class LexicalAnalizerService {
     return arrayCode[index + 1]
   }
   //==================================================
-
-  teste() {
-    console.log("delimitadores '{': " + language.testTerm.isDelimiter('{'))
-    console.log("delimitadores 'r': " + language.testTerm.isDelimiter('r'))
-
-    console.log(" ")
-
-    console.log("palavra reservada 'if': " + language.testTerm.isReservedWord('if'))
-    console.log("palavra reservada 'r': " + language.testTerm.isReservedWord('r'))
-
-    console.log(" ")
-
-    console.log("is letter 'r': " + language.testTerm.isLetter('r'))
-    console.log("is letter '2': " + language.testTerm.isLetter('2'))
-
-    console.log(" ")
-
-    console.log("is number '2': " + language.testTerm.isNumber('2'))
-    console.log("is number '+2': " + language.testTerm.isNumber('+2'))
-    console.log("is number '-2': " + language.testTerm.isNumber('-2'))
-    console.log("is number '2.9': " + language.testTerm.isNumber('2.9'))
-    console.log("is number 'r': " + language.testTerm.isNumber('r'))
-
-    console.log(" ")
-  }
 }
