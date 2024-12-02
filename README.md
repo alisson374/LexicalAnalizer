@@ -9,8 +9,8 @@ Todos os comandos são no diretório onde contem o arquivo package.json
 - node v20~
 
 ## install angular
-npm install -g @angular/cli@15 --force
-npm install --force
+- npm install -g @angular/cli@15 --force
+- npm install --force
 
 ## run project
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`
