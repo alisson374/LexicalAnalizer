@@ -9,7 +9,7 @@ Todos os comandos são no diretório onde contem o arquivo package.json
 - node v20~
 
 ## install angular
-npm install -g @angular/cli@15
+npm install -g @angular/cli@15 --force
 npm install --force
 
 ## run project
