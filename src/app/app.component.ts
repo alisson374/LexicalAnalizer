@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Form, FormBuilder, FormGroup } from '@angular/forms';
+import { ParsedTokens } from 'src/helpers/parsedTokens';
 import { LexicalAnalizerService } from 'src/Service/LexicalAnalizer.service';
 
 @Component({
@@ -11,6 +12,8 @@ export class AppComponent implements OnInit{
   title = 'lexicalAnalizer';
   form!: FormGroup
   sourceCode: string = ""
+  tokenTable: ParsedTokens[] = []
+
   constructor(private formBuilder: FormBuilder, private lexicalAnalizer: LexicalAnalizerService) {}
 
   ngOnInit(): void {
@@ -22,7 +25,14 @@ export class AppComponent implements OnInit{
 
   getText() {
     this.sourceCode = this.form.get('code')?.value.toString()
-    this.form.get('parsedCode')?.setValue(this.lexicalAnalizer.executeAnalise(this.sourceCode))
+    this.tokenTable = this.lexicalAnalizer.executeAnalise(this.sourceCode)
+    let print: string = ''
+
+    this.tokenTable.forEach(t => {
+      print += `' ${t.lexema} '` + ': ' + t.token + '\n'
+    })
+
+    this.form.get('parsedCode')?.setValue(print)
 
   }
 }
