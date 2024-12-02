@@ -23,11 +23,11 @@ export class AppComponent implements OnInit{
     })
   }
 
-  getText() {
+  executeAnalizer() {
     this.sourceCode = this.form.get('code')?.value.toString()
     this.tokenTable = this.lexicalAnalizer.executeAnalise(this.sourceCode)
     let print: string = ''
-
+    this.form.get('parsedCode')?.reset()
     this.tokenTable.forEach(t => {
       print += `' ${t.lexema} '` + ': ' + t.token + '\n'
     })
